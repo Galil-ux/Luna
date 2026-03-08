@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Luna Sanctuary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style id="luna-dynamic-theme">
+      :root {
+        --bg-app: #FFFFFF;
+        --bg-subtle: #F9FBFF; /* Very faint ice-blue */
+        --hue: 280; /* Your choice of Purple, Pink, or Blue */
+        --primary: hsl(var(--hue), 65%, 60%);
+        --glass: rgba(255, 255, 255, 0.4);
+        --glass-border: rgba(255, 255, 255, 0.8);
+      }
+
+      body {
+        background-color: var(--bg-app);
+        background-image: 
+          radial-gradient(at 0% 0%, hsla(var(--hue), 100%, 98%, 1) 0, transparent 50%),
+          radial-gradient(at 100% 100%, hsla(var(--hue), 100%, 95%, 1) 0, transparent 50%);
+        color: #1E293B; /* Slate 800 - softer than pure black */
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+        
+        /* Disable Copying globally */
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      /* Allow selection inside the Seed Vault only */
+      .seed-container {
+        -webkit-user-select: text !important;
+        user-select: text !important;
+      }
+
+      /* Rounded, soft font everywhere */
+      * {
+        font-family: 'Outfit', sans-serif !important;
+        border-radius: 2.5rem !important; /* Total removal of sharp corners */
+      }
+
+      .luna-glass {
+        background: var(--glass);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

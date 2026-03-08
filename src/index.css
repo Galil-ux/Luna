@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@100..900&family=Fira+Code:wght@300..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-base: var(--bg-pure, #FFFFFF);
+  --color-primary: var(--primary, #9D4EDD);
+  --color-primary-light: var(--primary-light, rgba(157, 78, 221, 0.1));
+  --color-surface: var(--glass, rgba(255, 255, 255, 0.4));
+  --color-surface-soft: var(--glass-bg, rgba(255, 255, 255, 0.3));
+  --color-ink: var(--ink, #1E293B);
+  
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.5rem;
+
+  --font-serif: "Playfair Display", serif;
+  --font-outfit: "Outfit", sans-serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+@layer base {
+  :root {
+    --hue: 280; /* Controlled by your slider */
+    --primary: hsl(var(--hue), 65%, 60%);
+    --primary-glow: hsla(var(--hue), 65%, 60%, 0.3);
+    
+    /* The "Anti-Boring" Palette */
+    --bg-pure: #FFFFFF;
+    --bg-subtle: #F9FBFF; /* Very faint ice-blue */
+    --glass: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --ink: #1E293B;
+    
+    /* Soft Fonts */
+    --font-main: 'Outfit', sans-serif;
+  }
+
+  html {
+    touch-action: manipulation;
+  }
+
+  body {
+    background-color: var(--bg-pure);
+    /* Animated Aurora Background */
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(var(--hue), 100%, 98%, 1) 0, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(calc(var(--hue) + 30), 100%, 98%, 1) 0, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(calc(var(--hue) - 30), 100%, 98%, 1) 0, transparent 50%);
+    font-family: var(--font-main) !important;
+    color: var(--ink);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    @apply antialiased;
+    
+    /* Disable Copying globally */
+    -webkit-user-select: none;
+    user-select: none;
+    
+    /* Disable the context menu (Right Click / Long Press) */
+    -webkit-touch-callout: none; 
+  }
+
+  body.irritability-mode {
+    filter: contrast(0.85) saturate(0.9);
+  }
+
+  /* Allow selection inside the Seed Vault only */
+  .seed-container {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+  }
+
+  /* Specifically allow inputs to function so the user can still type */
+  input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Soft Inputs - No Sharp Edges */
+  * {
+    border-radius: 2.5rem !important;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+    border-radius: 2.5rem !important;
+  }
+
+  .luna-glass-card, .luna-card, .luna-glass {
+    background: var(--glass);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+    border-radius: 2.5rem !important;
+  }
+  
+  .squishy {
+    @apply transition-all active:scale-95 duration-200;
+  }
+
+  .ambiance-blob {
+    @apply animate-pulse bg-primary/20 blur-3xl rounded-full;
+  }
+
+  .bottom-sheet {
+    @apply fixed bottom-0 left-0 right-0 bg-base rounded-t-[3rem] shadow-2xl z-50;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
